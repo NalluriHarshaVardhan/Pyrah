@@ -1,0 +1,34 @@
+# Build outputs
+build/
+*.apk
+*.aab
+*.dex
+*.class
+
+# Signing — NEVER commit keystores or keys
+*.keystore
+*.jks
+*.key
+keystore.properties
+signing.properties
+
+# Downloaded toolchains (JDK / Android SDK)
+tools/
+android-sdk/
+jdk*/
+
+# Local config / IDE
+local.properties
+.idea/
+*.iml
+.gradle/
+node_modules/
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# RepDB free-tier exercise images: licensed for in-app use with attribution,
+# NOT for redistribution as a dataset — never commit. Fetch locally with
+# scripts/fetch-repdb-images.py (see DEVELOPER_NOTES.md).
+app/src/main/assets/exercise-images/
