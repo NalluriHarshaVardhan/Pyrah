@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.pyrah.app"
+    android:versionCode="15"
+    android:versionName="2.1.0">
+
+    <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="34" />
+
+    <!-- Vibration for rest timer / rep counter. No storage permission:
+         backup uses the system file picker. No INTERNET permission:
+         the app (including exercise illustrations) is fully offline.
+         No account, no tracking. -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- Motivation notifications (streak alerts / reminders / milestones),
+         fully offline. POST_NOTIFICATIONS is requested in-app on
+         Android 13+ only after an explanation; RECEIVE_BOOT_COMPLETED
+         reschedules the daily alarms after a restart. Still no
+         INTERNET permission. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Live workout notification: foreground service keeps the ongoing
+         progress notification present while a workout is incomplete,
+         even if the app is closed. specialUse type: an ongoing workout
+         session is not covered by the standard FGS types. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+
+    <!-- Privacy: allowBackup=false disables Android Auto Backup /
+         cloud backup and device-to-device transfer of app data, so
+         workout data stays in private on-device storage. Backup is the user-chosen
+         local folder (SAF) plus manual JSON export; files live
+         outside app storage and survive uninstall. No cleartext
+         traffic; not debuggable in release builds. -->
+    <application
+        android:label="Pyrah"
+        android:icon="@mipmap/ic_launcher"
+        android:theme="@style/AppTheme"
+        android:allowBackup="false"
+        android:usesCleartextTraffic="false"
+        android:debuggable="false"
+        android:enableOnBackInvokedCallback="false">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:configChanges="orientation|screenSize|keyboardHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <service
+            android:name=".WorkoutService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Ongoing workout session progress notification" />
+        </service>
+        <receiver android:name=".ReminderReceiver" android:exported="false" />
+        <receiver android:name=".BootReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>
