@@ -1,0 +1,1152 @@
+{
+ "_note": "Pyrah seed exercise -> RepDB free-tier exercise id. Images are NOT in this repo; run scripts/fetch-repdb-images.py. Exercise data by RepDB (repdb.co).",
+ "matched": 142,
+ "total": 166,
+ "unmatched": [
+  "Low-to-High Cable Fly",
+  "Incline Machine Press",
+  "Resistance Band Chest Press",
+  "Meadows Row",
+  "Machine Row",
+  "Cable Pullover",
+  "Adductor Machine",
+  "Abductor Machine",
+  "Bradford Press",
+  "Y Raise",
+  "Bayesian Cable Curl",
+  "Single-Arm Cable Extension",
+  "JM Press",
+  "Cable Woodchopper",
+  "Toe Touch Crunch",
+  "Sprint Intervals",
+  "Swimming",
+  "Boxing Bag Rounds",
+  "Clean and Press",
+  "Power Clean",
+  "Man Maker",
+  "Cable Oblique Crunch",
+  "Kettlebell Goblet Carry",
+  "Incline Cable Fly"
+ ],
+ "map": {
+  "seed:barbell-bench-press": {
+   "name": "Barbell Bench Press",
+   "repdb": "bench-press",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:incline-barbell-bench-press": {
+   "name": "Incline Barbell Bench Press",
+   "repdb": "incline-bench-press",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:decline-bench-press": {
+   "name": "Decline Bench Press",
+   "repdb": "decline-bench-press-barbell",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:dumbbell-bench-press": {
+   "name": "Dumbbell Bench Press",
+   "repdb": "db-bench-press",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:incline-dumbbell-press": {
+   "name": "Incline Dumbbell Press",
+   "repdb": "incline-db-press",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:dumbbell-fly": {
+   "name": "Dumbbell Fly",
+   "repdb": "db-fly",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:cable-fly": {
+   "name": "Cable Fly",
+   "repdb": "cable-fly",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:pec-deck": {
+   "name": "Pec Deck",
+   "repdb": "pec-deck",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:push-up": {
+   "name": "Push-Up",
+   "repdb": "push-up",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:diamond-push-up": {
+   "name": "Diamond Push-Up",
+   "repdb": "diamond-push-ups",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:weighted-dip": {
+   "name": "Weighted Dip",
+   "repdb": "weighted-dips",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:chest-dip": {
+   "name": "Chest Dip",
+   "repdb": "dips",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:machine-chest-press": {
+   "name": "Machine Chest Press",
+   "repdb": "chest-press-machine",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:smith-machine-bench-press": {
+   "name": "Smith Machine Bench Press",
+   "repdb": "smith-machine-bench-press",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:floor-press": {
+   "name": "Floor Press",
+   "repdb": "floor-press",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:landmine-press": {
+   "name": "Landmine Press",
+   "repdb": "landmine-press",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:svend-press": {
+   "name": "Svend Press",
+   "repdb": "svend-press",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:deadlift": {
+   "name": "Deadlift",
+   "repdb": "deadlift",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:barbell-row": {
+   "name": "Barbell Row",
+   "repdb": "barbell-row",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:pendlay-row": {
+   "name": "Pendlay Row",
+   "repdb": "pendlay-row",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:t-bar-row": {
+   "name": "T-Bar Row",
+   "repdb": "t-bar-row",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:seated-cable-row": {
+   "name": "Seated Cable Row",
+   "repdb": "seated-cable-row",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:chest-supported-row": {
+   "name": "Chest-Supported Row",
+   "repdb": "chest-supported-machine-row",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:one-arm-dumbbell-row": {
+   "name": "One-Arm Dumbbell Row",
+   "repdb": "single-arm-db-row",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:lat-pulldown": {
+   "name": "Lat Pulldown",
+   "repdb": "lat-pulldown",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:wide-grip-lat-pulldown": {
+   "name": "Wide-Grip Lat Pulldown",
+   "repdb": "lat-pulldown",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:close-grip-lat-pulldown": {
+   "name": "Close-Grip Lat Pulldown",
+   "repdb": "close-grip-lat-pulldown",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:pull-up": {
+   "name": "Pull-Up",
+   "repdb": "pull-up",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:chin-up": {
+   "name": "Chin-Up",
+   "repdb": "chin-ups",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:neutral-grip-pull-up": {
+   "name": "Neutral-Grip Pull-Up",
+   "repdb": "neutral-grip-pull-ups",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:straight-arm-pulldown": {
+   "name": "Straight-Arm Pulldown",
+   "repdb": "straight-arm-pulldown",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:rack-pull": {
+   "name": "Rack Pull",
+   "repdb": "rack-pull",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:hyperextension": {
+   "name": "Hyperextension",
+   "repdb": "back-extension",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:good-morning": {
+   "name": "Good Morning",
+   "repdb": "good-morning",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:inverted-row": {
+   "name": "Inverted Row",
+   "repdb": "inverted-row",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:dumbbell-pullover": {
+   "name": "Dumbbell Pullover",
+   "repdb": "db-pullover",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:barbell-squat": {
+   "name": "Barbell Squat",
+   "repdb": "squat",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:front-squat": {
+   "name": "Front Squat",
+   "repdb": "front-squat",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:leg-press": {
+   "name": "Leg Press",
+   "repdb": "leg-press",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:hack-squat": {
+   "name": "Hack Squat",
+   "repdb": "hack-squat",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:bulgarian-split-squat": {
+   "name": "Bulgarian Split Squat",
+   "repdb": "bulgarian-split-squat",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:walking-lunge": {
+   "name": "Walking Lunge",
+   "repdb": "walking-lunge",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:reverse-lunge": {
+   "name": "Reverse Lunge",
+   "repdb": "reverse-lunge",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:leg-extension": {
+   "name": "Leg Extension",
+   "repdb": "leg-extension",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:lying-leg-curl": {
+   "name": "Lying Leg Curl",
+   "repdb": "leg-curl",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:seated-leg-curl": {
+   "name": "Seated Leg Curl",
+   "repdb": "seated-leg-curl",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:romanian-deadlift": {
+   "name": "Romanian Deadlift",
+   "repdb": "romanian-deadlift",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:stiff-leg-deadlift": {
+   "name": "Stiff-Leg Deadlift",
+   "repdb": "stiff-leg-deadlift",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:hip-thrust": {
+   "name": "Hip Thrust",
+   "repdb": "hip-thrust",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:glute-bridge": {
+   "name": "Glute Bridge",
+   "repdb": "glute-bridge",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:cable-kickback": {
+   "name": "Cable Kickback",
+   "repdb": "cable-kickback",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:standing-calf-raise": {
+   "name": "Standing Calf Raise",
+   "repdb": "standing-calf-raise",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:seated-calf-raise": {
+   "name": "Seated Calf Raise",
+   "repdb": "seated-calf-raise",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:smith-machine-squat": {
+   "name": "Smith Machine Squat",
+   "repdb": "smith-machine-squat",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:goblet-squat": {
+   "name": "Goblet Squat",
+   "repdb": "db-goblet-squat",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:sumo-deadlift": {
+   "name": "Sumo Deadlift",
+   "repdb": "sumo-deadlift",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:trap-bar-deadlift": {
+   "name": "Trap Bar Deadlift",
+   "repdb": "hex-bar-deadlift",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:step-up": {
+   "name": "Step-Up",
+   "repdb": "step-ups",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:nordic-curl": {
+   "name": "Nordic Curl",
+   "repdb": "nordic-hamstring-curl",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:sissy-squat": {
+   "name": "Sissy Squat",
+   "repdb": "sissy-squat",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:overhead-press": {
+   "name": "Overhead Press",
+   "repdb": "ohp",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:seated-dumbbell-shoulder-press": {
+   "name": "Seated Dumbbell Shoulder Press",
+   "repdb": "seated-db-press",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:arnold-press": {
+   "name": "Arnold Press",
+   "repdb": "arnold-press",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:lateral-raise": {
+   "name": "Lateral Raise",
+   "repdb": "lateral-raise",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:cable-lateral-raise": {
+   "name": "Cable Lateral Raise",
+   "repdb": "cable-lateral-raise",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:front-raise": {
+   "name": "Front Raise",
+   "repdb": "dumbbell-front-raise",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:rear-delt-fly": {
+   "name": "Rear Delt Fly",
+   "repdb": "rear-delt-fly",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:reverse-pec-deck": {
+   "name": "Reverse Pec Deck",
+   "repdb": "machine-reverse-fly",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:face-pull": {
+   "name": "Face Pull",
+   "repdb": "face-pull",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:upright-row": {
+   "name": "Upright Row",
+   "repdb": "upright-row",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:barbell-shrug": {
+   "name": "Barbell Shrug",
+   "repdb": "shrug",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:dumbbell-shrug": {
+   "name": "Dumbbell Shrug",
+   "repdb": "db-shrug",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:machine-shoulder-press": {
+   "name": "Machine Shoulder Press",
+   "repdb": "machine-shoulder-press",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:landmine-shoulder-press": {
+   "name": "Landmine Shoulder Press",
+   "repdb": "landmine-press",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:pike-push-up": {
+   "name": "Pike Push-Up",
+   "repdb": "pike-push-ups",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:handstand-push-up": {
+   "name": "Handstand Push-Up",
+   "repdb": "handstand-push-ups",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:barbell-curl": {
+   "name": "Barbell Curl",
+   "repdb": "barbell-curl",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:ez-bar-curl": {
+   "name": "EZ-Bar Curl",
+   "repdb": "ez-bar-curl",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:dumbbell-curl": {
+   "name": "Dumbbell Curl",
+   "repdb": "bicep-curl",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:hammer-curl": {
+   "name": "Hammer Curl",
+   "repdb": "hammer-curl",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:incline-dumbbell-curl": {
+   "name": "Incline Dumbbell Curl",
+   "repdb": "incline-db-curl",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:preacher-curl": {
+   "name": "Preacher Curl",
+   "repdb": "machine-preacher-curl",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:cable-curl": {
+   "name": "Cable Curl",
+   "repdb": "cable-curl",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:concentration-curl": {
+   "name": "Concentration Curl",
+   "repdb": "concentration-curl",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:spider-curl": {
+   "name": "Spider Curl",
+   "repdb": "spider-curl",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:reverse-curl": {
+   "name": "Reverse Curl",
+   "repdb": "reverse-curl",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:zottman-curl": {
+   "name": "Zottman Curl",
+   "repdb": "zottman-curl",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:drag-curl": {
+   "name": "Drag Curl",
+   "repdb": "drag-curl",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:triceps-pushdown": {
+   "name": "Triceps Pushdown",
+   "repdb": "tricep-pushdown",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:rope-pushdown": {
+   "name": "Rope Pushdown",
+   "repdb": "tricep-pushdown",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:overhead-cable-extension": {
+   "name": "Overhead Cable Extension",
+   "repdb": "cable-overhead-tricep-extension",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:skull-crusher": {
+   "name": "Skull Crusher",
+   "repdb": "skull-crusher",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:close-grip-bench-press": {
+   "name": "Close-Grip Bench Press",
+   "repdb": "close-grip-bench-press",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:dumbbell-kickback": {
+   "name": "Dumbbell Kickback",
+   "repdb": "tricep-kickback",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:bench-dip": {
+   "name": "Bench Dip",
+   "repdb": "bench-dips",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:wrist-curl": {
+   "name": "Wrist Curl",
+   "repdb": "barbell-wrist-curl",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:reverse-wrist-curl": {
+   "name": "Reverse Wrist Curl",
+   "repdb": "db-reverse-wrist-curl",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:plank": {
+   "name": "Plank",
+   "repdb": "plank",
+   "poses": [
+    "main"
+   ]
+  },
+  "seed:side-plank": {
+   "name": "Side Plank",
+   "repdb": "side-plank",
+   "poses": [
+    "main"
+   ]
+  },
+  "seed:crunch": {
+   "name": "Crunch",
+   "repdb": "crunches",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:cable-crunch": {
+   "name": "Cable Crunch",
+   "repdb": "cable-crunch",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:hanging-leg-raise": {
+   "name": "Hanging Leg Raise",
+   "repdb": "hanging-leg-raise",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:hanging-knee-raise": {
+   "name": "Hanging Knee Raise",
+   "repdb": "hanging-knee-raise",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:russian-twist": {
+   "name": "Russian Twist",
+   "repdb": "russian-twist",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:dead-bug": {
+   "name": "Dead Bug",
+   "repdb": "dead-bug",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:ab-wheel-rollout": {
+   "name": "Ab Wheel Rollout",
+   "repdb": "ab-wheel-rollout",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:mountain-climber": {
+   "name": "Mountain Climber",
+   "repdb": "mountain-climbers",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:bicycle-crunch": {
+   "name": "Bicycle Crunch",
+   "repdb": "bicycle-crunch",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:lying-leg-raise": {
+   "name": "Lying Leg Raise",
+   "repdb": "lying-leg-raise",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:pallof-press": {
+   "name": "Pallof Press",
+   "repdb": "cable-pallof-press",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:sit-up": {
+   "name": "Sit-Up",
+   "repdb": "sit-ups",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:hollow-body-hold": {
+   "name": "Hollow Body Hold",
+   "repdb": "hollow-body-hold",
+   "poses": [
+    "main"
+   ]
+  },
+  "seed:suitcase-carry": {
+   "name": "Suitcase Carry",
+   "repdb": "suitcase-carry",
+   "poses": [
+    "main"
+   ]
+  },
+  "seed:treadmill-run": {
+   "name": "Treadmill Run",
+   "repdb": "treadmill-running",
+   "poses": [
+    "main"
+   ]
+  },
+  "seed:incline-treadmill-walk": {
+   "name": "Incline Treadmill Walk",
+   "repdb": "incline-treadmill-walk",
+   "poses": [
+    "main"
+   ]
+  },
+  "seed:stationary-bike": {
+   "name": "Stationary Bike",
+   "repdb": "stationary-bike",
+   "poses": [
+    "main"
+   ]
+  },
+  "seed:rowing-machine": {
+   "name": "Rowing Machine",
+   "repdb": "rowing-machine",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:elliptical": {
+   "name": "Elliptical",
+   "repdb": "elliptical-trainer",
+   "poses": [
+    "main"
+   ]
+  },
+  "seed:stair-climber": {
+   "name": "Stair Climber",
+   "repdb": "stair-climber",
+   "poses": [
+    "main"
+   ]
+  },
+  "seed:jump-rope": {
+   "name": "Jump Rope",
+   "repdb": "jump-rope",
+   "poses": [
+    "main"
+   ]
+  },
+  "seed:burpee": {
+   "name": "Burpee",
+   "repdb": "burpees",
+   "poses": [
+    "main"
+   ]
+  },
+  "seed:battle-ropes": {
+   "name": "Battle Ropes",
+   "repdb": "battle-ropes",
+   "poses": [
+    "main"
+   ]
+  },
+  "seed:assault-bike": {
+   "name": "Assault Bike",
+   "repdb": "air-bike",
+   "poses": [
+    "main"
+   ]
+  },
+  "seed:cycling-outdoor-": {
+   "name": "Cycling (Outdoor)",
+   "repdb": "cycling",
+   "poses": [
+    "main"
+   ]
+  },
+  "seed:kettlebell-swing": {
+   "name": "Kettlebell Swing",
+   "repdb": "kettlebell-swing",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:turkish-get-up": {
+   "name": "Turkish Get-Up",
+   "repdb": "kettlebell-turkish-get-ups",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:barbell-snatch": {
+   "name": "Barbell Snatch",
+   "repdb": "snatch",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:thruster": {
+   "name": "Thruster",
+   "repdb": "thruster",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:bear-crawl": {
+   "name": "Bear Crawl",
+   "repdb": "bear-crawl",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:box-jump": {
+   "name": "Box Jump",
+   "repdb": "box-jump",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:wall-ball": {
+   "name": "Wall Ball",
+   "repdb": "wall-ball",
+   "poses": [
+    "main"
+   ]
+  },
+  "seed:sled-push": {
+   "name": "Sled Push",
+   "repdb": "sled-push",
+   "poses": [
+    "main"
+   ]
+  },
+  "seed:farmer-s-carry": {
+   "name": "Farmer's Carry",
+   "repdb": "dumbbell-farmers-walk",
+   "poses": [
+    "main"
+   ]
+  },
+  "seed:cable-crossover": {
+   "name": "Cable Crossover",
+   "repdb": "cable-fly",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:single-arm-cable-row": {
+   "name": "Single-Arm Cable Row",
+   "repdb": "one-arm-seated-cable-row",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:cable-pull-through": {
+   "name": "Cable Pull-Through",
+   "repdb": "cable-pull-through",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:donkey-calf-raise": {
+   "name": "Donkey Calf Raise",
+   "repdb": "donkey-calf-raise",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:cable-front-raise": {
+   "name": "Cable Front Raise",
+   "repdb": "cable-front-raise",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:rope-hammer-curl": {
+   "name": "Rope Hammer Curl",
+   "repdb": "cable-hammer-curl",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:ski-erg": {
+   "name": "Ski Erg",
+   "repdb": "ski-erg",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:dumbbell-snatch": {
+   "name": "Dumbbell Snatch",
+   "repdb": "dumbbell-snatch",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  },
+  "seed:chest-supported-t-bar-row": {
+   "name": "Chest-Supported T-Bar Row",
+   "repdb": "chest-supported-machine-row",
+   "poses": [
+    "peak",
+    "start"
+   ]
+  }
+ }
+}
