@@ -18,12 +18,13 @@ import java.util.Calendar;
  * then reschedules tomorrow's alarms.
  */
 public class ReminderReceiver extends BroadcastReceiver {
+    // Contextual, guilt-free copy. Exact smart-message strings are
+    // used for missed-session and returned-after-break states.
     private static final String[] REMINDERS = {
-            "Time to train 🏋️ One workout keeps the fire alive. Train with purpose.",
-            "Your future self is watching. Get today's workout in 🔥",
-            "Motivation fades, habits don't. Pyrah is ready when you are.",
-            "Small session counts. Show up today 💪",
-            "Progress is built on ordinary days like today. Let's go."
+            "Today is a good day for one session. Train with purpose.",
+            "A new session, a clean start. Pyrah is ready when you are.",
+            "Progress is built on ordinary days like today.",
+            "One session at a time. Consistency is doing its work."
     };
 
     @Override
@@ -60,8 +61,18 @@ public class ReminderReceiver extends BroadcastReceiver {
                     && !today.equals(p.getString("lastReminderDay", ""))) {
                 int idx = Calendar.getInstance().get(Calendar.DAY_OF_YEAR)
                         % REMINDERS.length;
+                String body = REMINDERS[idx];
+                long daysSince = daysBetween(
+                        p.getString("lastWorkoutDay", ""), today);
+                int allowance = p.getInt("restAllowance", 1);
+                if (daysSince >= 7) {
+                    body = "Welcome back. Start where you are.";
+                } else if (daysSince == allowance + 2) {
+                    // Day after the due day: a session was missed.
+                    body = "One missed session doesn't erase progress.";
+                }
                 Notify.show(ctx, Notify.ID_REMINDER, Notify.CH_REMINDER,
-                        "Pyrah — Train with purpose.", REMINDERS[idx], "workoutTab");
+                        "Pyrah — Train with purpose.", body, "workoutTab");
                 p.edit().putString("lastReminderDay", today).apply();
             }
         }
@@ -89,5 +100,18 @@ public class ReminderReceiver extends BroadcastReceiver {
         }
         // Always roll the alarms forward to tomorrow.
         Notify.scheduleAll(ctx);
+    }
+
+    private static long daysBetween(String fromKey, String toKey) {
+        try {
+            java.text.SimpleDateFormat f =
+                    new java.text.SimpleDateFormat("yyyy-MM-dd",
+                            java.util.Locale.US);
+            long from = f.parse(fromKey).getTime();
+            long to = f.parse(toKey).getTime();
+            return Math.round((to - from) / 86400000.0);
+        } catch (Exception e) {
+            return -1;
+        }
     }
 }

@@ -40,6 +40,7 @@ fs.unlinkSync(tmp);
 
 /* Fresh defaults */
 const S = m.getState();
+if (typeof click === "function") click("skipOnboardName"); /* v2.3 name prompt */
 assert.strictEqual(m.LS_KEY, "pyrah_v1", "storage key pyrah_v1");
 assert.deepStrictEqual(S.routines, [], "My Routines starts empty");
 assert.deepStrictEqual(S.workouts, [], "no workout history on fresh install");

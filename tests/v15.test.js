@@ -12,14 +12,14 @@ const readme = fs.readFileSync(path.join(root, "README.md"), "utf8");
 
 // Rebrand: user-visible name is Pyrah everywhere
 assert(manifest.includes('android:label="Pyrah"'), "launcher label Pyrah");
-assert(manifest.includes('android:versionCode="15"'), "versionCode 15");
-assert(manifest.includes('android:versionName="2.1.0"'), "versionName 2.1.0");
+assert(manifest.includes('android:versionCode="22"'), "versionCode 22");
+assert(manifest.includes('android:versionName="2.4.1"'), "versionName 2.4.1");
 assert(html.includes("<title>Pyrah</title>"), "title Pyrah");
 assert(html.includes('src="branding/pyrah-mark.webp"'), "in-app logo mark (v1.5.3)");
 assert(html.includes("Train with purpose."), "tagline present");
 assert(html.includes("FITNESS • STRENGTH • PROGRESS"), "brand line present");
 assert(!html.includes("Train in fire"), "old tagline absent");
-assert(html.includes("Pyrah v2.1.0"), "footer version Pyrah v2.1.0");
+assert(html.includes("Pyrah v2.4.1"), "footer version Pyrah v2.4.1");
 assert(html.includes('"pyrah-backup.json"'), "backup filename pyrah");
 assert(readme.startsWith("# Pyrah"), "README titled Pyrah");
 
@@ -50,7 +50,7 @@ for (const d of ["mdpi", "hdpi", "xhdpi", "xxhdpi", "xxxhdpi"]) {
 
 // Bug list spot-checks (full suites: nav/v14/v141/photos)
 assert(!html.includes("🖼"), "no duplicate framed-picture photo button");
-assert(/--acc:\s*#e50914/i.test(html) || html.includes("#e50914"),
+assert(/--acc:\s*#e5484d/i.test(html),
   "red accent theme present");
 
 console.log("ALL V1.5 TESTS PASS (Pyrah branding, identity, " +

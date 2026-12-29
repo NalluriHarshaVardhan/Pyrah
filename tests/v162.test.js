@@ -17,11 +17,11 @@ const changelog = read("CHANGELOG.md");
 const devnotes = read("DEVELOPER_NOTES.md");
 
 /* ---- Version + identity ---- */
-assert(manifest.includes('android:versionCode="15"'), "versionCode 15");
-assert(manifest.includes('android:versionName="2.1.0"'), "versionName 2.1.0");
+assert(manifest.includes('android:versionCode="22"'), "versionCode 22");
+assert(manifest.includes('android:versionName="2.4.1"'), "versionName 2.4.1");
 assert(manifest.includes('package="com.pyrah.app"'),
   "package com.pyrah.app");
-assert(html.includes("Pyrah v2.1.0"), "footer v2.1.0");
+assert(html.includes("Pyrah v2.4.1"), "footer v2.4.1");
 assert(html.includes("pyrah_v1"), "storage key pyrah_v1");
 
 /* ---- Backup / privacy manifest audit ---- */

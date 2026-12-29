@@ -122,7 +122,7 @@ assert.strictEqual(ten.milestones.length, 8, "8 milestones");
 
 // Motivation lines by state
 assert(motivationLine(computeMotivation([], NOW, 4), NOW).includes("first workout"));
-assert(motivationLine(computeMotivation(W(-2, -3), NOW, 4), NOW).includes("ends tonight"),
+assert(motivationLine(computeMotivation(W(-2, -3), NOW, 4), NOW).includes("Today is your training day"),
   "deadline-day evening line");
 assert(motivationLine(computeMotivation(W(-1, -2), NOW, 4), NOW).includes("Last rest day"),
   "rest-day line is calm, not alarming");
@@ -180,14 +180,14 @@ assert.strictEqual(def.settings.weeklyGoal, 4, "fresh install weekly goal 4");
 for (const s of ["motivationCardHtml", "workout streak", "Weekly goal",
   "Streak &amp; Milestones", "Motivation &amp; Notifications",
   "Send test notification", "Enable notifications",
-  "How the training streak works", "TRAIN TODAY", "Rest day"]) {
+  "How Pyrah Works", "TRAIN TODAY", "Rest day"]) {
   assert(html.includes(s), `UI contains: ${s}`);
 }
-assert(html.includes("Pyrah v2.1.0"), "footer v2.1.0");
+assert(html.includes("Pyrah v2.4.1"), "footer v2.4.1");
 
 // Manifest: version + permissions (offline: no INTERNET)
-assert(manifest.includes('android:versionCode="15"'), "versionCode 15");
-assert(manifest.includes('android:versionName="2.1.0"'), "versionName 2.1.0");
+assert(manifest.includes('android:versionCode="22"'), "versionCode 22");
+assert(manifest.includes('android:versionName="2.4.1"'), "versionName 2.4.1");
 assert(manifest.includes('android:label="Pyrah"'), "label Pyrah");
 assert(manifest.includes('package="com.pyrah.app"'), "package com.pyrah.app");
 for (const perm of ["VIBRATE", "POST_NOTIFICATIONS", "RECEIVE_BOOT_COMPLETED",

@@ -57,6 +57,7 @@ function click(act, attrs) {
 const screen = () => m.view.screen;
 
 /* --- 3a. Fresh install: My Routines empty, empty states with actions --- */
+if (typeof click === "function") click("skipOnboardName"); /* v2.3 name prompt */
 assert.strictEqual(m.getState().routines.length, 0,
   "fresh install must have zero My Routines");
 assert.strictEqual(m.defaultState().routines.length, 0,
@@ -189,17 +190,17 @@ assert(!bodyClasses.has("rest-active"), "skip clears timer + padding");
  "var(--grn)", "var(--blu)", "var(--orange)", "rgba(48,209,88"].forEach(hex => {
   assert(!html.includes(hex), "old accent must be gone: " + hex);
 });
-assert(html.includes("--bg:#000") && html.includes("--txt:#fff")
-  && html.includes("--acc:#e50914"), "black bg, white text, red accent vars");
+assert(html.includes("--bg:#0a0a0b") && html.includes("--txt:#f5f2f0")
+  && html.includes("--acc:#e5484d"), "Refined Ember bg, off-white text, crimson accent vars");
 assert(/\.check\.on\{background:var\(--acc\)/.test(html),
   "completed check is red-filled");
-assert(html.includes("tr.setdone td{background:rgba(229,9,20,.16)}"),
+assert(html.includes("tr.setdone td{background:rgba(229,72,77,.16)}"),
   "completed set row has red tint");
 assert(/nav button\.on\{color:var\(--acc\)\}/.test(html), "active tab is red");
 assert(/\.chip\.on\{background:var\(--acc\)/.test(html), "selected chip is red");
 assert(/#restbar\{[^}]*border:1px solid var\(--acc\)/.test(html),
   "timer bar has red accent border");
-assert(/Pyrah v2\.1\.0/.test(html), "version string present");
+assert(/Pyrah v2\.4\.1/.test(html), "version string present");
 
 console.log("ALL V1.4 TESTS PASS (timer layout, routine delete, empty My Routines " +
   "+ migration, duplicate photo button removed, red/black/white theme)");

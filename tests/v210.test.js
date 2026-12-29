@@ -174,8 +174,8 @@ assert(receiver.includes("lastBackupReminderMonth"), "reminder deduped monthly")
 
 /* ---- Identity / privacy unchanged ---- */
 assert(manifest.includes('package="com.pyrah.app"'), "package unchanged");
-assert(manifest.includes('android:versionCode="15"'), "versionCode 15");
-assert(manifest.includes('android:versionName="2.1.0"'), "versionName 2.1.0");
+assert(manifest.includes('android:versionCode="22"'), "versionCode 22");
+assert(manifest.includes('android:versionName="2.4.1"'), "versionName 2.4.1");
 assert(manifest.includes('android:allowBackup="false"'), "allowBackup=false");
 const perms = [...manifest.matchAll(
   /<uses-permission android:name="android\.permission\.([A-Z_]+)"/g)]
@@ -184,7 +184,7 @@ assert.deepStrictEqual(perms, [
   "FOREGROUND_SERVICE", "FOREGROUND_SERVICE_SPECIAL_USE",
   "POST_NOTIFICATIONS", "RECEIVE_BOOT_COMPLETED", "VIBRATE",
 ], "exact permissions, no INTERNET/storage");
-assert(html.includes("Pyrah v2.1.0"), "footer v2.1.0");
+assert(html.includes("Pyrah v2.4.1"), "footer v2.4.1");
 assert(html.includes("Exercise data by RepDB (repdb.co)"), "attribution intact");
 assert(fs.readdirSync(path.join(root, "app/src/main/assets/exercise-images"))
   .filter(f => f.endsWith(".webp")).length === 257, "257 RepDB assets");

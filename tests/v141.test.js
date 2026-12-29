@@ -55,6 +55,7 @@ function rule(sel) {
 
 /* --- Bar: fixed height, single nowrap row, above tab bar --- */
 const bar = rule("#restbar");
+if (typeof click === "function") click("skipOnboardName"); /* v2.3 name prompt */
 assert(/height:68px/.test(bar), "timer bar fixed height 68px");
 assert(/flex-wrap:nowrap/.test(bar), "timer bar never wraps");
 assert(!/flex-wrap:wrap/.test(bar), "old wrap layout gone");
@@ -118,7 +119,7 @@ m.stopRest();
 assert.strictEqual(els.restbar.style.display, "none", "timer hides on stop");
 assert(!bodyClasses.has("rest-active"), "padding released on stop");
 
-assert(html.includes("Pyrah v2.1.0"), "version string updated");
+assert(html.includes("Pyrah v2.4.1"), "version string updated");
 
 console.log("ALL V1.4.1 TESTS PASS (compact nowrap rest timer, scoped buttons, " +
   "fits 320px, no overlap)");

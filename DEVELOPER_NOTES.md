@@ -453,3 +453,176 @@ The fetch script runs no code from the dataset repo; it reads
   classes (no generic `.btn`, no `.grow`), 320px fit computation, and
   padding-class toggling. `tests/v14.test.js` wrap assertion updated to
   nowrap.
+
+
+## v2.2.0 — Levels, personal records (PRs), smart messages, Training Calendar
+
+- **XP is derived, never stored** (`computeLevel` in index.html):
+  50/completed session + 2/completed working set (warm-ups excluded,
+  cap 30 sets/session) + 40/weekly-goal week + streak milestones
+  (7/30/100 chain = 50/150/400) + 25/derived PR. No XP for opening
+  the app. Thresholds `LEVEL_THRESHOLDS` [0,150,400,800,1400,2200,
+  3300,4800,6800,9500], then growing gaps; names Spark…Eternal Flame.
+  Changing weekly goal/rest allowance recomputes goal/streak XP.
+- **PRs** (`detectPRsForWorkout`/`derivePRHistory`): per exercise
+  session metrics from completed working sets — heaviest weight, most
+  reps at top weight, best est. 1RM, best session volume. First
+  session = baseline (no PR). Events `{id: workoutId:exId:type, prev,
+  value, pct, date}` persist in `S.prHistory` (backup included),
+  deduped by id via `mergePRHistory`; v2.1 data derives history on
+  migration; deleting a workout rebuilds history from remaining
+  workouts. Finish modal animates (CSS `prPop`, reduced-motion safe)
+  and lists previous → new with % improvement.
+- **Smart messages** (`SMART_MESSAGES`/`smartMessage`/`finishMessage`):
+  exact strings for first workout, PR, missed session, weekly goal,
+  returned after break; Home line, finish modal, workout-complete/PR
+  notification, and native reminder copy (missed = day after due day,
+  returned = 7+ days since last workout) all share them. No generic
+  filler, no guilt language, no new notification types/spam.
+- **Training Calendar** (`computeCalendar`/`computeHeatmap`):
+  classification per local day — workout (intensity 1–4 by duration/
+  sets), rest (inside rest allowance after a workout), missed (due
+  day = last workout + allowance + 1 passed with no workout), break
+  (after missed, neutral), empty (before first workout), today,
+  future. Month grid Mon–Sun with selected-day detail (type =
+  muscle groups, duration, sets, volume) + 26-week heatmap.
+  Consistency % = workout days / (workout + missed days) in month.
+
+## v2.3.0 — Name onboarding (no account, no sync)
+
+- **Decision:** accounts/login/cloud sync were considered and dropped.
+  Pyrah stays fully offline: no INTERNET permission, no Google
+  sign-in, no sync code or config, no server/database.
+- **Name identity:** `settings.profileName` + `namePromptDone`.
+  `needsNamePrompt` is true only when no name is stored and the
+  prompt was never answered, so fresh installs and existing users
+  each get exactly one skippable prompt; skipping sets
+  `namePromptDone` and Profile keeps a gentle editable name field.
+  `cleanName` trims/collapses whitespace and caps at 40 chars;
+  unicode names work. Name appears in Home greeting, smart/finish
+  messages, PR/level-up celebrations, and Profile header; it is in
+  backup export/import like other settings. Permissions unchanged
+  from v2.2.0.
+
+- **Profile structure (v2.3.0):** main Profile is a short grouped
+  index (You / Training / Measurements / Notifications / Backup &
+  Recovery / Learn) with summary status on Notifications (on/off,
+  alert/reminder times, live workout) and Backup (last-backup text).
+  Sub-screens: `profileYou`, `profileTraining`,
+  `profileNotifications`, `profileBackup`, `howItWorks`,
+  `profileAbout`, plus existing stats/history/calendar/calculators/
+  measurements. All settings/functions preserved; back returns to
+  Profile with scroll restore via the existing nav stack.
+- **README** is the complete product doc: name onboarding, features,
+  streaks, levels/XP table, PRs, smart messages table, calendar,
+  notifications, measurements/calculators, profile layout, install,
+  privacy/offline, backup/recovery, build, credits/RepDB.
+
+## v2.3.1 — 3-set default, readable set table, RPE explainer
+
+- `DEFAULT_SETS=3` is the single source: built-in routines (all
+  exercises now 3 sets, incl. former 4-set compounds and 2-set arms),
+  routine-editor/picker add (`sets:DEFAULT_SETS`), exercise-detail
+  add-to-routine, and empty/active workout add (`defaultSets()`).
+  Existing user routines/workouts are never rewritten.
+  `legacySeededRoutines()` preserves the old 4-set seeded signatures
+  so the v1.4 empty-My-Routines migration still recognises them.
+- Set table geometry: `table-layout:fixed` + colgroup
+  11/15/21/16/15/13/9% (Set/Prev/KG/Reps/RPE/check/menu),
+  `border-spacing:4px 3px`, workout card padding 14x12, inputs
+  17px/700 tabular. KG column is ~64px at 360px viewport and ~54px
+  at 320px, so 102.5 fits without clipping. Header "Previous"
+  shortened to "Prev" to give inputs priority.
+- RPE: tappable `RPE ⓘ` header (`data-act="rpeInfo"`) opens
+  `rpeInfoHtml()` modal; same explanation in How Pyrah Works + README.
+
+## v2.3.2 — Reset Data, easy to find
+
+- **Findability:** `Reset Data` row on main Profile (Backup & Recovery
+  section, `profileMenuRow("resetData", …)`), a Reset Data card in
+  Backup & Recovery, and Danger zone in You & Settings. All open the
+  dedicated `resetData` screen (`resetDataHtml()`).
+- **Page:** lists exactly what is erased (workouts/history, routines,
+  custom exercises/favorites, streak, level/XP/milestones, PR history,
+  measurements, active workout, name/settings), states the backup file
+  in the chosen folder is NOT deleted and can be restored, suggests
+  Export backup first (`exportData`), and requires typing `RESET`
+  (`resetConfirmationOk`, case-insensitive, trimmed) — wrong text
+  erases nothing.
+- **Flow (`confirmResetData`):** clears pending auto-backup timer,
+  removes `pyrah_v1`, sets `S=defaultState()` (backup disabled in fresh
+  state, so `saveState()` cannot overwrite the user's backup file),
+  stops rest/live-workout, saves, resets nav to Home, toasts, and shows
+  name onboarding again (`maybeShowNameOnboarding`). Native backup
+  folder permission/files are untouched.
+- Same package `com.pyrah.app`, same signing key, offline; updating
+  preserves data until the user deliberately resets.
+
+## v2.3.3 — Thin Line icons + header overlap fix
+
+- **Icon system:** `ICON_PATHS` + `icon(name,size,cls)` in index.html.
+  Inline SVG, `viewBox 0 0 24 24`, CSS `.ticon svg` sets
+  `fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap/linejoin:round`.
+  Single red accent per icon via `.acc` (stroke `--acc2`) or `.accfill`
+  (fill `--acc`). Profile/How tiles: `.menuic` dark tile
+  (`#262626` + `#3a3a3a` border), `profileMenuRow(v,iconName,...)`
+  ignores the legacy color argument. Bottom tabs (`TAB_ICONS`), Home
+  streak/calendar/backup cards, milestones (icon field is now a name),
+  XP breakdown, PR trophy / level-up flame, favorite star
+  (`.fav.on svg` filled red), search, rest timer and rep counter all
+  use the set. Emoji kept only in celebratory text (workout complete),
+  PR sparks, toasts and notification copy — never as UI icons.
+  `tests/v233.test.js` asserts no pictographic emoji in rendered
+  Profile/How/Home/Training markup.
+- **Header:** was `position:sticky` with `background:rgba(0,0,0,.92)`,
+  so scrolled content showed through under the logo/tagline (user
+  screenshot: logo over "Level, Streak & PRs"). Now solid `#000`,
+  `z-index:25`, bottom border + shadow; `main` padding
+  `14px 16px 48px`, headings `scroll-margin-top:118px`, body bottom
+  padding tab-bar + safe-area + 48px so headings clear the tab bar.
+- Same package `com.pyrah.app`, same signing key, data preserved,
+  offline. versionCode 20, versionName 2.3.3.
+
+## v2.4.0 — Refined Ember dark + Light / System theme
+
+- Dark (default) is **Refined Ember**: CSS variables in `:root` —
+  `--bg:#0a0a0b`, `--card:#17171a`, `--card2:#222226`, `--txt:#f5f2f0`,
+  `--mut:#a8a29e`, `--acc:#e5484d`, `--acc2:#f0767a`. Red is accent-only.
+  Calendar/heat intensity steps, XP gradient, set-done/earned tints use
+  matching softer crimson values.
+- Light overrides the same variables under
+  `html[data-theme="light"]`: `--bg:#fafafa`, `--card:#ffffff`,
+  `--txt:#111111`, `--acc:#d92323`. Component CSS must use variables
+  (header/nav/sheet/toast/rest/calendar/heat/search/input/card border),
+  never hard-coded dark surfaces — `tests/v240.test.js` guards this.
+- Setting: `settings.theme` = `dark|light|system`, default `dark`,
+  normalised by `normTheme()`, migrated for old data, included in
+  backup payload. UI in Profile → You & Settings → Appearance
+  (Dark / Light / System segmented control); Profile row shows summary.
+- `applyTheme()` resolves system via
+  `matchMedia("(prefers-color-scheme: dark)")`, sets `data-theme`,
+  meta theme-color (`#0a0a0b` / `#fafafa`), and calls native
+  `AndroidBridge.setTheme(resolved)` so status/navigation bars and the
+  WebView background match (dark `rgb(10,10,11)`, light `rgb(250,250,250)`,
+  light status-bar icons in light mode). A `change` listener re-applies
+  live when setting is System.
+- Tests: `tests/v240.test.js` (logic, migration, backup round-trip,
+  applyTheme bridge, Ember + light palettes, no dark leaks, WCAG
+  contrast pairs, UI, docs). Older theme assertions updated to Ember.
+
+## v2.4.1 — New logo (full lockup in-app, P mark launcher)
+
+- User-supplied artwork, crop/pad only, no redraw. Full logo
+  (P mark + PYRAH + TRACK • IMPROVE • ACHIEVE) cropped to content
+  bbox + padding: repo `assets/branding/pyrah-logo.png` (1174×778),
+  in-app `branding/pyrah-logo.webp` (720px wide). Mark-only from the
+  second supplied image: `pyrah-mark.png` (810×576) /
+  `pyrah-mark.webp` (440px), used in header on a black rounded tile
+  (intentional in Light mode).
+- Launcher icon: mark centred at 78% width on black 512px canvas
+  (`pyrah-icon-512.png`), circle-mask safe, readable at 48px;
+  mipmaps 48/72/96/144/192 regenerated.
+- About/onboarding drop the duplicate FITNESS • STRENGTH • PROGRESS
+  line (logo carries TRACK • IMPROVE • ACHIEVE); "Train with
+  purpose." retained. Same package/key/data. versionCode 22,
+  versionName 2.4.1. Tests: `tests/v241.test.js`.

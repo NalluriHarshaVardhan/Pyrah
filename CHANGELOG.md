@@ -1,5 +1,146 @@
 # Changelog
 
+## v2.4.1 — 2026-12-29
+
+### Changed
+- **New logo.** Full lockup (white P mark with red bars/swoosh, PYRAH
+  wordmark, TRACK • IMPROVE • ACHIEVE) inside the app — About brand
+  block and first-open name screen, on a black tile in Light mode.
+  The P mark alone is the launcher app icon at all densities.
+  Header uses the P mark. Name and "Train with purpose." tagline
+  unchanged; duplicate brand line removed where the logo carries it.
+
+## v2.4.0 — 2026-12-29
+
+### Changed
+- **Refined Ember dark theme.** Dark is now near-black `#0a0a0b` with
+  warm grey `#17171a` cards, off-white text and a softer crimson
+  `#e5484d` accent (red only as accent), replacing pure black with
+  bright red. Calendar/heatmap intensity, XP bar, set-done rows, PR
+  and streak gradients retuned to match.
+
+### Added
+- **Light mode.** Profile → You & Settings → Appearance offers
+  **Dark / Light / System** (default Dark). Light is off-white
+  `#fafafa`, white cards, black text, red `#d92323` accent. System
+  follows the phone's dark/light setting live. All screens, modals,
+  rest timer, calendar and tab bar are themed; status/navigation bars
+  follow too. Theme choice persists and is included in backup.
+
+## v2.3.3 — 2026-12-29
+
+### Changed
+- **Thin Line icons everywhere.** Generic emoji icons replaced with an
+  approved inline-SVG set (style A): 24px grid, white 1.8px stroke,
+  rounded caps/joins, single red accent detail, dark tiles in Profile
+  and How Pyrah Works. Covers Profile sections, bottom tabs, Home
+  cards, milestones, XP breakdown, PR/level-up celebrations, favorite
+  star, search, rest timer and rep counter. Emoji remain only in
+  celebratory text and notification copy.
+- **Header overlap fixed.** The sticky header is now solid black with
+  a divider (content no longer shows through under the logo/tagline
+  while scrolling), content has clear padding below the header, and
+  extra bottom padding keeps section headings clear of the tab bar.
+
+## v2.3.2 — 2026-12-29
+
+### Changed
+- **Reset Data is now easy to find.** Clear **Reset Data** entry on the
+  main Profile screen (Backup & Recovery section), plus entries in
+  Backup & Recovery and You & Settings → Danger zone. It opens a
+  dedicated page explaining exactly what is erased (workouts, routines,
+  streak, level/XP, PRs, measurements, name/settings), suggests
+  exporting a backup first, and requires typing `RESET` to confirm.
+  Reset starts Pyrah fresh including the name prompt. The backup file
+  in the chosen folder is **not** deleted and can be restored later;
+  automatic backup turns off after reset so the empty app cannot
+  overwrite it.
+
+## v2.3.1 — 2026-12-29
+
+### Changed
+- **3 sets by default.** Built-in routines, exercises added to a new
+  routine, and exercises added mid-workout all start with 3 sets
+  (previously some built-ins had 4 or 2). Existing user routines and
+  workouts are unchanged.
+- **Readable set table.** Wider KG/REPS/RPE input columns with more
+  spacing and larger, bolder numbers — values like 102.5 stay fully
+  visible at phone widths, with no clipping against Prev/check/options.
+
+### Added
+- **RPE explained in-app.** Tap **RPE ⓘ** in the workout table:
+  Rate of Perceived Exertion, 10 = max effort/no reps left, 9 = 1 rep
+  left, 8 = 2 left, 7 = 3 left; optional, for tracking effort and
+  progression. Also in How Pyrah Works and the README.
+
+## v2.3.0 — 2026-12-29
+
+### Added
+- **Your name, instead of a login.** On first open Pyrah asks
+  "What should Pyrah call you?" — enter a name once (or skip; nobody
+  is blocked) and Pyrah uses it in the Home greeting, smart messages,
+  PR/level-up celebrations, and Profile. Existing users get the same
+  one-time, skippable prompt on next open; data is untouched. The name
+  is editable anytime in Profile, stored only on the phone, and
+  included in backup export/import. No account, no login, no sync,
+  no internet — Pyrah stays fully offline.
+- **Reorganized Profile + How Pyrah Works.** Profile is now short and
+  grouped (You, Training, Measurements, Notifications, Backup &
+  Recovery, Learn), each opening its own screen; Notifications and
+  Backup entries show live summary status (on/off + times, last
+  backup). New **How Pyrah Works** page explains streaks, levels/XP,
+  PRs, calendar, notifications, backup, measurements and calculators
+  in plain words. README rewritten complete with every system.
+
+## v2.2.0 — 2026-12-29
+
+### Added
+- **Levels & XP — earned by training, never by opening the app.**
+  XP is derived from completed workout history (backdated/deleted
+  workouts recompute): 50 XP per completed session, 2 XP per completed
+  working set (warm-ups excluded, max 30 sets counted per session),
+  40 XP per Mon–Sun week hitting the weekly goal, streak-chain
+  milestones (7/30/100 workouts: +50/+150/+400 XP), and 25 XP per
+  personal record. Levels need increasing XP (L1 Spark 0, L2 Ember
+  150, L3 Flame 400, L4 Blaze 800, L5 Inferno 1400, L6 Wildfire
+  2200, L7 Solar Flare 3300, L8 Phoenix 4800, L9 Titan Flame 6800,
+  L10 Eternal Flame 9500, then growing gaps). Home and Profile show
+  level, XP progress bar to the next level, and a full XP breakdown;
+  crossing a level celebrates on the finish screen with XP gained.
+- **Personal record celebration & PR history.** Per exercise, Pyrah
+  tracks heaviest weight, most reps at top weight, best estimated
+  1RM, and best session volume (completed working sets only). The
+  first-ever session is a baseline, never a PR. Beating a previous
+  best shows an animated PR celebration (reduced-motion respected)
+  with previous vs new performance and percentage improvement;
+  multiple PRs in one workout are all listed. Achievements are saved
+  in PR history (Profile, Statistics, and each exercise page),
+  included in backup export/import, deduped so reopening/editing
+  never re-celebrates, and derived for existing v2.1 history on
+  migration.
+- **Smart motivational messages.** Contextual and guilt-free, no
+  generic filler: first workout "Your journey has started.", PR
+  "Stronger than your previous best.", missed session "One missed
+  session doesn't erase progress.", weekly goal "You kept your
+  commitment.", return after a break "Welcome back. Start where you
+  are." — plus rest-day, due-day, new-week, streak-milestone and
+  level-up variants across Home, the finish screen, and notifications
+  (same notification system, no extra spam).
+- **Training Calendar (GitHub-style).** Profile → Training Calendar
+  (also from Home): 26-week contribution heatmap plus a month view
+  with navigation, legend, and today marker. Workout days are red
+  with intensity by session duration; rest days inside the streak
+  allowance are planned recovery; a missed day is the due day that
+  passed without a workout; later break days and days before the
+  first workout are never labelled missed. Tap any day for workout
+  type, duration, sets and volume, with a monthly consistency
+  summary. Backdated workouts appear correctly.
+
+Package, signing key, permissions, offline behaviour, automatic
+local backup, live workout notification, training streak (default 1
+rest day, max 2) and RepDB attribution are unchanged; data is
+preserved on update.
+
 ## v2.1.0 — 2026-12-28
 
 ### Added

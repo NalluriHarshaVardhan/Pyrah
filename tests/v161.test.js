@@ -75,7 +75,7 @@ assert.deepStrictEqual(notificationPlan(settings, m, NOW, {}),
 assert(streakAlertText(m).body.includes(
   "3-workout streak ends tonight 🔥 Rest days are done — one session saves it"),
   "alert copy: " + streakAlertText(m).body);
-assert(motivationLine(m, NOW).includes("ends tonight"), "due-day evening line");
+assert(motivationLine(m, NOW).includes("Today is your training day"), "due-day evening line");
 // Trained 3 days ago: 2 consecutive non-workout days already passed -> broken
 m = computeMotivation(W(-3, -5, -7), NOW, 4);
 assert.strictEqual(m.current, 0, "allowance 1 breaks after 2 missed days");
@@ -176,7 +176,7 @@ assert.deepStrictEqual(
 
 /* ---- UI / native / docs wiring ---- */
 for (const s of ["workout streak", "Rest days allowed in streak",
-  "How the training streak works", "Last rest day", "Train today to save",
+  "How Pyrah Works", "Last rest day", "Train today to save",
   "default 1, max 2", "data-chg=\"restAllowance\"",
   "streakDeadlineDay", "streakWorkouts"]) {
   assert(html.includes(s), `UI contains: ${s}`);
@@ -184,9 +184,9 @@ for (const s of ["workout streak", "Rest days allowed in streak",
 assert(!html.includes("day streak") && !html.includes("Day Streak"),
   "no daily-streak wording left in app");
 assert(!html.includes("[1,2,3]"), "no 3-rest-day option in settings");
-assert(html.includes("Pyrah v2.1.0"), "footer v2.1.0");
-assert(manifest.includes('android:versionCode="15"'), "versionCode 15");
-assert(manifest.includes('android:versionName="2.1.0"'), "versionName 2.1.0");
+assert(html.includes("Pyrah v2.4.1"), "footer v2.4.1");
+assert(manifest.includes('android:versionCode="22"'), "versionCode 22");
+assert(manifest.includes('android:versionName="2.4.1"'), "versionName 2.4.1");
 assert(manifest.includes('package="com.pyrah.app"'), "package com.pyrah.app");
 for (const perm of ["VIBRATE", "POST_NOTIFICATIONS", "RECEIVE_BOOT_COMPLETED",
   "FOREGROUND_SERVICE", "FOREGROUND_SERVICE_SPECIAL_USE"]) {

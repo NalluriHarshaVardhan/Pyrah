@@ -9,7 +9,10 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
+import android.view.View;
+import android.view.Window;
 import android.view.WindowManager;
+import android.graphics.Color;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
@@ -108,7 +111,32 @@ public class MainActivity extends Activity {
         }
     }
 
+    /** Status/navigation bars follow the in-app theme (dark default). */
+    private void applyNativeTheme(boolean light) {
+        Window w = getWindow();
+        w.setStatusBarColor(light ? Color.rgb(250, 250, 250) : Color.rgb(10, 10, 11));
+        w.setNavigationBarColor(light ? Color.rgb(250, 250, 250) : Color.rgb(10, 10, 11));
+        if (Build.VERSION.SDK_INT >= 23) {
+            int flags = w.getDecorView().getSystemUiVisibility();
+            if (light) flags |= View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+            else flags &= ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+            if (Build.VERSION.SDK_INT >= 26) {
+                if (light) flags |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+                else flags &= ~View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+            }
+            w.getDecorView().setSystemUiVisibility(flags);
+        }
+        if (webView != null) webView.setBackgroundColor(
+                light ? Color.rgb(250, 250, 250) : Color.rgb(10, 10, 11));
+    }
+
     public class Bridge {
+        @JavascriptInterface
+        public void setTheme(String resolved) {
+            final boolean light = "light".equals(resolved);
+            runOnUiThread(() -> applyNativeTheme(light));
+        }
+
         @JavascriptInterface
         public void vibrate(int ms) {
             try {
@@ -212,6 +240,7 @@ public class MainActivity extends Activity {
             runOnUiThread(() -> startActivityForResult(intent, REQ_IMPORT));
         }
     }
+
 
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {

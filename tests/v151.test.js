@@ -10,9 +10,9 @@ const html = fs.readFileSync(path.join(root, "app/src/main/assets/index.html"), 
 const manifest = fs.readFileSync(path.join(root, "app/src/main/AndroidManifest.xml"), "utf8");
 
 // Version bump
-assert(manifest.includes('android:versionCode="15"'), "versionCode 15");
-assert(manifest.includes('android:versionName="2.1.0"'), "versionName 2.1.0");
-assert(html.includes("Pyrah v2.1.0"), "footer version Pyrah v2.1.0");
+assert(manifest.includes('android:versionCode="22"'), "versionCode 22");
+assert(manifest.includes('android:versionName="2.4.1"'), "versionName 2.4.1");
+assert(html.includes("Pyrah v2.4.1"), "footer version Pyrah v2.4.1");
 assert(manifest.includes('android:label="Pyrah"'), "launcher label Pyrah");
 
 // Update/data compatibility unchanged

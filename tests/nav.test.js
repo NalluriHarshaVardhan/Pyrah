@@ -63,6 +63,12 @@ function backUntilExit(max) {
   return n;
 }
 
+/* --- v2.3 name onboarding on first open: skippable, no login --- */
+assert(els.modal.innerHTML.includes("What should Pyrah call you?"),
+  "first open asks name");
+click("skipOnboardName");
+assert.strictEqual(els.modal.innerHTML, "", "skip closes onboarding");
+
 /* --- Bug 3a: Home -> back = exit --- */
 assert.strictEqual(screen(), "home");
 assert.strictEqual(m.handleBack(), false, "back at Home should exit");
@@ -194,7 +200,7 @@ click("tab", { "data-v": "workoutTab" });
 click("startRoutine", { "data-id": "builtin:push" });
 assert.strictEqual(screen(), "workout");
 assert.strictEqual(stackScreens(), "home>workout");
-assert(els.app.innerHTML.includes("Previous") && els.app.innerHTML.includes("Reps")
+assert(els.app.innerHTML.includes(">Prev<") && els.app.innerHTML.includes("RPE ⓘ") && els.app.innerHTML.includes("Reps")
   && els.app.innerHTML.includes("Finish") && els.app.innerHTML.includes("Add Set")
   && els.app.innerHTML.includes("Add Exercise"),
   "active workout has Hevy-style set table");
@@ -227,8 +233,37 @@ assert.strictEqual(screen(), "home");
        back chain terminates --- */
 click("tab", { "data-v": "profile" });
 assert(els.app.innerHTML.includes("Statistics") && els.app.innerHTML.includes("History")
-  && els.app.innerHTML.includes("Exercise data by RepDB (repdb.co)"),
-  "Profile holds tools + credits");
+  && els.app.innerHTML.includes("How Pyrah Works")
+  && els.app.innerHTML.includes("Motivation &amp; Notifications")
+  && els.app.innerHTML.includes("Backup &amp; Recovery")
+  && els.app.innerHTML.includes("Body Measurements"),
+  "Profile grouped into short sections with sub-screens");
+/* Profile sub-screens: notifications, backup, how-it-works, about */
+/* Every Profile section row is tappable and navigates to its own
+   dedicated page (not inline expand/collapse); back returns to
+   Profile with scroll restored. */
+for (const [v, txt] of [["profileYou", "What should Pyrah call you?"],
+    ["profileTraining", "PR History"],
+    ["stats", "Statistics"],
+    ["history", "History"],
+    ["calendar", "Training Calendar"],
+    ["calculators", "Calculators"],
+    ["measurements", "Body Measurements"],
+    ["profileNotifications", "Streak-at-risk alert"],
+    ["profileBackup", "Automatic local backup"],
+    ["howItWorks", "Training streak"],
+    ["profileAbout", "Exercise data by RepDB (repdb.co)"]]) {
+  assert(els.app.innerHTML.includes('data-act="go" data-v="' + v + '"'),
+    "profile row tappable: " + v);
+  global.scrollY = 320;
+  click("go", { "data-v": v });
+  assert.strictEqual(screen(), v, "profile section opens own page: " + v);
+  assert(els.app.innerHTML.includes(txt), v + " shows " + txt);
+  assert.strictEqual(m.handleBack(), true);
+  assert.strictEqual(screen(), "profile", "back from " + v + " returns Profile");
+  assert.strictEqual(global.scrollY, 320,
+    "profile scroll restored after " + v);
+}
 click("go", { "data-v": "history" });
 assert.strictEqual(screen(), "history");
 global.scrollY = 200;

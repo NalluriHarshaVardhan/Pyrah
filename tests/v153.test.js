@@ -14,10 +14,10 @@ const devnotes = fs.readFileSync(path.join(root, "DEVELOPER_NOTES.md"), "utf8");
 const changelog = fs.readFileSync(path.join(root, "CHANGELOG.md"), "utf8");
 
 // Version bump
-assert(manifest.includes('android:versionCode="15"'), "versionCode 15");
-assert(manifest.includes('android:versionName="2.1.0"'), "versionName 2.1.0");
+assert(manifest.includes('android:versionCode="22"'), "versionCode 22");
+assert(manifest.includes('android:versionName="2.4.1"'), "versionName 2.4.1");
 assert(manifest.includes('android:label="Pyrah"'), "launcher label Pyrah");
-assert(html.includes("Pyrah v2.1.0"), "footer version Pyrah v2.1.0");
+assert(html.includes("Pyrah v2.4.1"), "footer version Pyrah v2.4.1");
 
 // Logo used in-app: mark in header, full logo in Profile brand block
 assert(html.includes('src="branding/pyrah-mark.webp"'), "header uses logo mark");
@@ -37,11 +37,11 @@ function pngSize(p) {
   return [buf.readUInt32BE(16), buf.readUInt32BE(20)];
 }
 assert.deepStrictEqual(
-  pngSize(path.join(root, "assets/branding/pyrah-logo.png")), [681, 377],
-  "full logo asset 681x377");
+  pngSize(path.join(root, "assets/branding/pyrah-logo.png")), [1174, 778],
+  "full logo asset 1174x778");
 assert.deepStrictEqual(
-  pngSize(path.join(root, "assets/branding/pyrah-mark.png")), [556, 253],
-  "mark asset 556x253");
+  pngSize(path.join(root, "assets/branding/pyrah-mark.png")), [810, 576],
+  "mark asset 810x576");
 assert.deepStrictEqual(
   pngSize(path.join(root, "assets/branding/pyrah-icon-512.png")), [512, 512],
   "icon asset 512x512");
